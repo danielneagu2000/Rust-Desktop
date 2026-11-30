@@ -116,6 +116,35 @@ datele la `API_SERVER` din `branding/brand.env`, prin HTTPS (`https://remote.rdn
 `@api` din `server/Caddyfile`). Aplicațiile instalate înainte de 1.5.0-5 folosesc încă
 `http://SERVER:21114`, de aceea portul 21114 rămâne deschis.
 
+**Închiderea portului 21114**, când toate aplicațiile sunt actualizate: în panou, la Licențe,
+coloana **Cheie** arată „legată” la toate calculatoarele. O aplicație veche rămasă pe 21114
+nu-și mai ia licența și se blochează. Verificare în plus: comanda de mai jos afișează timp de
+un minut conexiunile venite din afară pe 21114; dacă nu apare nimic, nu-l mai folosește nimeni.
+
+```bash
+for i in $(seq 60); do sudo ss -Htn state established '( sport = :21114 )' | grep -v 127.0.0.1; sleep 1; done
+```
+
+Cu firewalld (AlmaLinux/Rocky, de obicei cu Virtualmin):
+
+```bash
+sudo firewall-cmd --permanent --remove-port=21114-21119/tcp
+sudo firewall-cmd --permanent --add-port=21115-21119/tcp
+sudo firewall-cmd --reload
+```
+
+Cu ufw (Ubuntu/Debian):
+
+```bash
+sudo ufw delete allow 21114:21117/tcp
+sudo ufw allow 21115:21117/tcp
+```
+
+Dacă serverul e în spatele unui router, scoate 21114 și din port forwarding. Panoul merge mai
+departe: site-ul ajunge la el pe interiorul serverului. Nu închide 21115–21117/tcp, 21116/udp,
+80 și 443. Dacă un client rămâne apoi fără licență, are o aplicație veche: îi instalezi
+versiunea de pe site sau redeschizi portul cu aceleași comenzi, invers.
+
 Ce arată:
 
 - **Istoric conexiuni:** fiecare conexiune cu IP-ul sursă, calculatorul vizat, cine s-a
