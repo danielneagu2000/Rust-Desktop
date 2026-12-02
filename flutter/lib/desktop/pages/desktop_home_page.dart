@@ -137,14 +137,15 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           children: [
             Column(
               children: [
-                SingleChildScrollView(
+                // Bounded height, so the pane scrolls instead of cutting off the cards when they
+                // do not fit (e.g. the Install button under the license banner).
+                Expanded(child: SingleChildScrollView(
                   controller: _leftPaneScrollController,
                   child: Column(
                     key: _childKey,
                     children: children,
                   ),
-                ),
-                Expanded(child: Container())
+                )),
               ],
             ),
             if (isOutgoingOnly)
