@@ -161,6 +161,19 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Ensure unzip is available for Flutter
+        # Git for Windows 2.56.1.windows.2 on the runner images no longer ships unzip, which
+        # flutter-action v2.12.0 calls as `unzip -q -o ARCHIVE -d DIR`. The tar.exe of Windows
+        # reads zip archives and needs no download.
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null; then
+            mkdir -p "$RUNNER_TEMP/unzip"
+            printf '%s\n' '#!/usr/bin/env bash' 'mkdir -p "$5" && exec "$(cygpath --sysdir)/tar.exe" -xf "$3" -C "$5"' > "$RUNNER_TEMP/unzip/unzip"
+            chmod +x "$RUNNER_TEMP/unzip/unzip"
+            echo "$RUNNER_TEMP/unzip" >> "$GITHUB_PATH"
+          fi
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
@@ -564,7 +577,7 @@ jobs:
           curl -LJ -o ./Release/sciter.dll https://github.com/c-smile/sciter-sdk/raw/master/bin.win/x32/sciter.dll
           echo "output_folder=./Release" >> $GITHUB_OUTPUT
           curl -LJ -o ./usbmmidd_v2.zip https://github.com/rustdesk-org/rdev/releases/download/usbmmidd_v2/usbmmidd_v2.zip
-          unzip usbmmidd_v2.zip
+          pwsh -NoProfile -NonInteractive -Command 'Expand-Archive usbmmidd_v2.zip -DestinationPath .'
           # Do not remove x64 files, because the user may run the 32bit version on a 64bit system.
           # Do not remove ./usbmmidd_v2/deviceinstaller64.exe, as x86 exe cannot install and uninstall drivers when running on x64,
           # we need the x64 exe to install and uninstall the driver.
