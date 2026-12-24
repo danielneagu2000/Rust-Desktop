@@ -316,6 +316,8 @@ def open_session(uuid, conn_id):
 
 
 def sessions_seen(uuid, conns):
+    # Connection ids are 32-bit; SQLite refuses to bind an integer beyond 64.
+    conns = [c for c in conns if -(2 ** 31) <= c < 2 ** 31]
     if conns:
         x(
             f"UPDATE sessions SET seen=? WHERE uuid=? AND ended IS NULL AND conn_id IN ({','.join('?' * len(conns))})",
