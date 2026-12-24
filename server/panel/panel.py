@@ -72,6 +72,9 @@ BLOCKLIST_FILE = DATA_DIR / "blocklist.txt"  # read by hbbr at start (its cwd is
 MAX_BODY = 64 * 1024
 INGEST_RATE_PER_MIN = 240
 ONLINE_SECONDS = 60
+# A session that none of its computer's heartbeats listed for this long has ended.
+DEAD_SESSION_SECONDS = 600
+STARTED = time.time()
 
 CONN_TYPES = {0: "Control", 1: "Transfer fișiere", 2: "Port forward", 3: "Cameră", 4: "Terminal"}
 PRIMARY_AUTH = {1: "Acceptat manual", 2: "Parolă unică", 3: "Parolă permanentă", 4: "Inversare roluri"}
@@ -143,6 +146,10 @@ def db():
     scols = {r[1] for r in conn.execute("PRAGMA table_info(shop_orders)")}
     if scols and "processed" not in scols:
         conn.execute("ALTER TABLE shop_orders ADD COLUMN processed REAL")
+    # When a heartbeat of the computer last listed the connection (close_dead_sessions).
+    ncols = {r[1] for r in conn.execute("PRAGMA table_info(sessions)")}
+    if ncols and "seen" not in ncols:
+        conn.execute("ALTER TABLE sessions ADD COLUMN seen REAL")
     return conn
 
 
@@ -160,7 +167,8 @@ def init_db():
             uuid TEXT, device_id TEXT, conn_id INTEGER, remote_ip TEXT,
             started REAL, authed REAL, ended REAL,
             peer_id TEXT, peer_name TEXT, conn_type INTEGER,
-            primary_auth INTEGER, two_factor INTEGER, files INTEGER DEFAULT 0
+            primary_auth INTEGER, two_factor INTEGER, files INTEGER DEFAULT 0,
+            seen REAL
         );
         CREATE INDEX IF NOT EXISTS sessions_key ON sessions(uuid, conn_id, started);
         CREATE INDEX IF NOT EXISTS sessions_ip ON sessions(remote_ip, started);
@@ -305,6 +313,32 @@ def open_session(uuid, conn_id):
         (uuid, conn_id),
     )
     return rows[0] if rows else None
+
+
+def sessions_seen(uuid, conns):
+    if conns:
+        x(
+            f"UPDATE sessions SET seen=? WHERE uuid=? AND ended IS NULL AND conn_id IN ({','.join('?' * len(conns))})",
+            (time.time(), uuid, *conns),
+        )
+
+
+def close_dead_sessions():
+    """Ends authenticated sessions whose close never arrived (app killed, power or network lost).
+
+    A computer lists its open connections in every heartbeat. A session that none of them listed
+    for DEAD_SESSION_SECONDS ended at the last one that did; one never listed has no known end and
+    gets no duration.
+    """
+    now = time.time()
+    # After a restart the computers need time to list their connections again.
+    if now - STARTED < DEAD_SESSION_SECONDS:
+        return
+    x(
+        """UPDATE sessions SET ended=MAX(authed, COALESCE(seen, authed))
+           WHERE ended IS NULL AND authed IS NOT NULL AND MAX(authed, COALESCE(seen, authed)) < ?""",
+        (now - DEAD_SESSION_SECONDS,),
+    )
 
 
 def ingest_conn(v, src_ip):
@@ -1022,6 +1056,7 @@ def heartbeat(v, src_ip, auth=(None, b"")):
            src_ip=excluded.src_ip, ver=excluded.ver, conns=excluded.conns""",
         (uuid, as_text(v.get("id"), 40), time.time(), src_ip, as_int(v.get("ver")), json.dumps(conns)),
     )
+    sessions_seen(uuid, conns)
     out = {}
     app_fails, app_seconds = lockout("app")
     out["lockout"] = [app_fails, app_seconds // 60]
@@ -3524,6 +3559,7 @@ def housekeeping():
                 "UPDATE sessions SET ended=started WHERE ended IS NULL AND authed IS NULL AND started < ?",
                 (time.time() - 600,),
             )
+            close_dead_sessions()
         except Exception as e:
             log(f"housekeeping: {e!r}")
         time.sleep(600)

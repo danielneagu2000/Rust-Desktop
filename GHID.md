@@ -150,6 +150,10 @@ Ce arată:
 - **Istoric conexiuni:** fiecare conexiune cu IP-ul sursă, calculatorul vizat, cine s-a
   conectat (ID și nume), tipul (control, transfer fișiere, terminal…), metoda de autentificare
   (parolă unică/permanentă, acceptare manuală, 2FA), durata și starea (activă, reușită, eșuată).
+  Sfârșitul unei sesiuni îl anunță calculatorul controlat. Dacă nu mai apucă (aplicația e oprită
+  forțat, calculatorul se stinge, pică rețeaua), panoul o închide singur în cel mult 20 de minute,
+  cu ora la care calculatorul a raportat ultima dată conexiunea. Câte sesiuni are deschise un
+  calculator chiar acum vezi în tab-ul **Dispozitive**, coloana **Sesiuni active**.
 - **Brute-force pe IP:** pentru fiecare IP, din ultimele 30 de zile: încercări, reușite, eșuate,
   alarme și câte calculatoare a încercat; risc scăzut, mediu sau ridicat.
 - **IP-uri blocate:** cele blocate automat de calculatoare (după 6 parole greșite într-un minut,
