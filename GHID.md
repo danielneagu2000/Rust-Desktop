@@ -412,6 +412,22 @@ Fluxul complet:
 Webhook-ul fără semnătura corectă e refuzat și primești un e-mail de alertă (de obicei înseamnă că
 cheia secretă din WooCommerce nu e aceeași cu cea din panou).
 
+### Versiunea PHP a shopului
+
+Shopul (WordPress cu WooCommerce) rulează din decembrie 2026 pe **PHP 8.4**. Serverul RDN Remote
+și panoul nu folosesc PHP, deci schimbarea nu îi atinge. Legătura cu shopul ține de două lucruri:
+webhook-ul, prin care shopul anunță panoul la fiecare comandă, și REST API, prin care panoul pune
+codul ca notă la comandă.
+
+După ce schimbi versiunea PHP sau actualizezi WordPress ori WooCommerce, verifică:
+
+1. Shopul se deschide, un produs se poate pune în coș, iar pagina de plată arată metoda de plată.
+2. WooCommerce → **Stare**: rândul cu versiunea PHP arată versiunea nouă.
+3. WooCommerce → Setări → Avansat → **Webhook-uri**: „RDN Remote” e tot **Activ**. WooCommerce
+   îl dezactivează singur după mai multe livrări eșuate la rând.
+4. Panou → tab-ul **Shop** → **Comenzi**: următoarea comandă plătită apare în listă, iar codul
+   ajunge la „trimis”. La o trimitere eșuată apasă **Reîncearcă**.
+
 ### Comenzi în așteptarea aprobării
 
 O comandă ajunsă într-o stare plătită care arată ciudat nu primește licența automat: apare în
