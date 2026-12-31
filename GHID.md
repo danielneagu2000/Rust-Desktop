@@ -101,7 +101,9 @@ din GitHub și descarcă ultima versiune compilată în `server/web/files/`. Man
 2. Pe router redirecționează și **80/tcp** și **443/tcp** către mini PC (pentru certificatul
    HTTPS gratuit Let's Encrypt, obținut automat de Caddy).
 3. Completează datele de contact în `server/web/site.json` (`phone`, `email`, `hours`);
-   secțiunea Contact apare doar dacă le completezi.
+   secțiunea Contact apare doar dacă le completezi. Tot acolo, la `footer` → `menu`, stau
+   linkurile din subsol (serviciile rdndata.ro, RDN Remote, RDN One, magazinul), aceleași pe
+   paginile în română și în engleză.
 
 Dacă pe server rulează deja Apache/Nginx (de exemplu Virtualmin), `install.sh` nu pornește
 pagina ca să nu intre în conflict. În Virtualmin creează site-ul `remote.rdndata.ro` cu SSL
