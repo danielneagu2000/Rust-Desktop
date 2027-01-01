@@ -216,7 +216,7 @@ def package_patches(cfg):
     to_app = (lambda m: f"{name}.app")
     return [
         ("flutter/macos/Runner/Configs/AppInfo.xcconfig", r"(?m)^PRODUCT_NAME = .*$", lambda m: f"PRODUCT_NAME = {name}"),
-        (".github/workflows/flutter-build.yml", app, to_app, 7),
+        (".github/workflows/flutter-build.yml", app, to_app, 8),
         ("build.py", r"(Build/Products/Release/)(?:RustDesk|" + re.escape(name) + r")(\.app)",
          lambda m: f"{m.group(1)}{name}{m.group(2)}", 2),
         ("flutter/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme", app, to_app, 4),
