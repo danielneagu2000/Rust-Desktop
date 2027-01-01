@@ -532,7 +532,6 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Open in new window", "Apri in una nuova finestra"),
         ("Show displays as individual windows", "Visualizza schermi come finestre individuali"),
         ("Use all my displays for the remote session", "Nella sessione remota usa tutti gli schermi"),
-        ("selinux_tip", "In questo dispositivo è abilitato SELinux, che potrebbe impedire il corretto funzionamento di RustDesk come lato controllato."),
         ("Change view", "Modifica vista"),
         ("Big tiles", "Icone grandi"),
         ("Small tiles", "Icone piccole"),
@@ -843,4 +842,16 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("The remote computer only accepts connections from RDN Remote apps with a valid license. Update the app and check its license.", ""),
         ("This computer's license does not include a permanent password. To activate it, contact RDN Network Data support for an additional package.", ""),
     ].iter().cloned().collect();
+        ("Request approval", "Richiedi approvazione"),
+        ("Forever", "Per sempre"),
+        ("username-login-disabled-oidc-unavailable", "L'accesso con utente e password è disabilitato e non sono disponibili metodi di accesso OIDC."),
+        ("Use DRM screen capture", "Usa cattura schermo DRM"),
+        ("drm-capture-tip", "Cattura lo schermo direttamente dalla scheda grafica tramite il servizio RustDesk, senza il prompt di condivisione dello schermo Wayland, anche al login schermo. Potrebbe non funzionare con tutti i dispositivi; se le connessioni chiedono ancora di condividere lo schermo, disabilita questa opzione o usa X11. La modifica di questa opzione disconnetterà le sessioni attuali."),
+        ("wayland-drm-tip", "Per l'accesso non presidiato in Wayland, prova 'Cattura schermo DRM', o se non funziona usa X11."),
+        ("login-wayland-drm-tip", "Per accedere alla schermata di accesso Wayland, prova 'Cattura schermo DRM' o passa a X11."),
+        ("Keyboard mode", "Modo tastiera"),
+        ("Enable Unicode input", "Abilita input Unicode"),
+        ("unicode-input-tip", "Cattura testo Unicode inviato da strumenti come KeePassXC Auto-Type. Richiede input sorgente 1."),
+        ("Remote terminal access requires an active desktop session", "L'accesso al terminale remoto richiede una sessione desktop attiva"),
+   ].iter().cloned().collect();
 }

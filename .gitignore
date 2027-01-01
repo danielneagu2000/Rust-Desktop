@@ -60,6 +60,7 @@ flutter/web/
 /third_party/libdrmtap/
 # Local git worktrees
 .worktrees/
+flutter/*.sh
 
 # Branding logo (overrides the *png rule above)
 !branding/logo.png
