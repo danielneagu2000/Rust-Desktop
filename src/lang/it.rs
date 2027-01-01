@@ -841,7 +841,6 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Support", ""),
         ("The remote computer only accepts connections from RDN Remote apps with a valid license. Update the app and check its license.", ""),
         ("This computer's license does not include a permanent password. To activate it, contact RDN Network Data support for an additional package.", ""),
-    ].iter().cloned().collect();
         ("Request approval", "Richiedi approvazione"),
         ("Forever", "Per sempre"),
         ("username-login-disabled-oidc-unavailable", "L'accesso con utente e password è disabilitato e non sono disponibili metodi di accesso OIDC."),
@@ -853,5 +852,5 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Enable Unicode input", "Abilita input Unicode"),
         ("unicode-input-tip", "Cattura testo Unicode inviato da strumenti come KeePassXC Auto-Type. Richiede input sorgente 1."),
         ("Remote terminal access requires an active desktop session", "L'accesso al terminale remoto richiede una sessione desktop attiva"),
-   ].iter().cloned().collect();
+    ].iter().cloned().collect();
 }

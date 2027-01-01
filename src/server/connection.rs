@@ -1996,13 +1996,13 @@ impl Connection<'_> {
         // The license, or its permanent password, may have been revoked while the login waited
         // for approval or the 2FA code.
         if let Err(msg) = crate::license::login_check(&self.lr, &self.hash.challenge) {
-            self.send_login_error(msg).await;
+            self.send_login_error_before_close(msg).await;
             return false;
         }
         if self.conn_audit_primary_auth == ConnAuditPrimaryAuth::PermanentPassword
             && !crate::license::permanent_password_allowed()
         {
-            self.send_login_error(crate::client::LOGIN_MSG_PASSWORD_WRONG)
+            self.send_login_error_before_close(crate::client::LOGIN_MSG_PASSWORD_WRONG)
                 .await;
             return false;
         }
@@ -3080,7 +3080,7 @@ impl Connection<'_> {
                 return false;
             }
             if let Err(msg) = crate::license::login_check(&lr, &self.hash.challenge) {
-                self.send_login_error(msg).await;
+                self.send_login_error_before_close(msg).await;
                 return false;
             }
             self.awaiting_2fa = false;
@@ -3325,7 +3325,7 @@ impl Connection<'_> {
             #[cfg(not(any(target_os = "android", target_os = "ios")))]
             if let Some(lr) = _s.lr.clone().take() {
                 if let Err(msg) = crate::license::login_check(&lr, &self.hash.challenge) {
-                    self.send_login_error(msg).await;
+                    self.send_login_error_before_close(msg).await;
                     return false;
                 }
                 SWITCH_SIDES_UUID
