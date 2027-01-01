@@ -1,6 +1,6 @@
 # Ghid: remote desktop propriu, bazat pe RustDesk
 
-Acest repo este un fork al [RustDesk](https://github.com/rustdesk/rustdesk) 1.5.0, pregătit
+Acest repo este un fork al [RustDesk](https://github.com/rustdesk/rustdesk), pregătit
 pentru a fi folosit cu **numele tău, logo-ul tău și serverul tău**. Clienții compilați de aici
 se conectează doar la serverul tău și nu au nevoie de nicio configurare la instalare.
 
@@ -712,8 +712,8 @@ Reguli:
   utilizatorul nu o poate opri din setări, iar mesajul „versiune nouă” nu se poate închide (pe
   Mac se poate ascunde până la următoarea pornire a aplicației). Cu `AUTO_UPDATE=Y` e pornită
   implicit și utilizatorul o poate opri; cu `N` e oprită.
-- Încap 9 versiuni (`1.5.0-1` … `1.5.0-9`) peste aceeași versiune RustDesk; după aceea
-  treci la o versiune RustDesk nouă (vezi mai jos).
+- Pe același număr de versiune încap 9 revizii (`1.5.2-1` … `1.5.2-9`); după -9 urmează
+  numărul următor, `1.5.3-1`. Numărul e al tău și nu depinde de versiunea RustDesk (vezi mai jos).
 
 ## Ce schimbă branding-ul și ce nu
 
