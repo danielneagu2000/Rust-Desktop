@@ -233,6 +233,12 @@ if that is not the commit being released.
   what was found and what was fixed.
 * Only then start the release, with the commit that was reviewed in `reviewed_commit`
   (`git fetch origin master && git rev-parse origin/master`). Never fill it in without the review.
+* Before the release, run `flutter-ci.yml` on the same code: only that workflow runs the Rust and Dart
+  tests on Windows and macOS. A RustDesk test that fails on a value from `branding/apply.py` (built-in
+  settings, names, server) is fixed in the test.
+* Two failures come from GitHub, not from the code, and only need *Re-run failed jobs* on the same run
+  (the tag stays): `exec format error` in the armv7 job (the ARM runner cannot run 32-bit programs) and
+  `The job was not acquired by Runner` (no free macOS runner).
 
 ## Version numbers
 

@@ -591,7 +591,8 @@ Dacă între timp a apărut o salvare nouă pe `master`, publicarea se oprește 
 reia pentru codul nou. Workflow-ul:
 
 1. verifică întâi că branding-ul e aplicat (refuză să compileze un client nebranduit);
-2. alege singur eticheta următoare: `1.5.0-1`, apoi `1.5.0-2` … `1.5.0-9`;
+2. alege singur eticheta următoare a versiunii din cod: `1.5.2-1`, apoi `1.5.2-2` … `1.5.2-9`
+   (când se schimbă numărul: la „Actualizare la o versiune nouă RustDesk”);
 3. compilează pentru toate platformele (**1–2 ore**; minutele GitHub Actions sunt gratuite
    pentru repo-uri publice);
 4. **numai dacă toate compilările au reușit**, publică release-ul ca „final” (adaugă
@@ -600,6 +601,16 @@ reia pentru codul nou. Workflow-ul:
    versiunile mai vechi al căror build a eșuat și pe cele mai vechi decât ultimele 5.
 
 Un release nefinalizat (în lucru sau eșuat) nu ajunge niciodată la clienți sau pe server.
+
+**Dacă o compilare pică din cauza GitHub, nu a codului**, versiunea nu se pierde: când rularea s-a
+terminat, deschide-o din **Actions** și apasă **Re-run jobs → Re-run failed jobs**. Se refac doar
+variantele căzute, cu același număr de versiune. Cazurile văzute până acum:
+
+- `armv7 … exec format error`: varianta pentru Linux ARM pe 32 de biți a primit o mașină care nu
+  mai rulează programe pe 32 de biți; la repornire primește alta;
+- `The job was not acquired by Runner`: GitHub nu avea liberă nicio mașină macOS.
+
+Orice altă eroare se caută în cod, nu se repornește la întâmplare.
 
 Ce primești în release:
 
@@ -619,7 +630,10 @@ Ce primești în release:
 - **Calculatorul tău (operator):** instalează aceeași aplicație și conectează-te cu ID-ul
   calculatorului controlat.
 - Pe macOS trebuie acordate manual permisiunile *Screen Recording* și *Accessibility*.
-- Pe Linux, controlul funcționează cel mai bine pe X11 (Wayland are limitări).
+- Pe Linux, controlul funcționează cel mai bine pe X11. Pe Wayland, din 1.5.2-1, aplicația instalată
+  din `.deb`, `.rpm` sau pachetul Arch are în Setări opțiunea **Folosește captura de ecran DRM**: vede
+  ecranul fără să mai ceară voie de fiecare dată, inclusiv la ecranul de conectare. E oprită din start;
+  pornește-o doar pe calculatoarele la care e nevoie de acces fără cineva în față.
 
 ## Semnarea aplicațiilor (recomandat pentru producție)
 
