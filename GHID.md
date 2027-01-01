@@ -694,6 +694,16 @@ Reguli:
   mai veche. Backup-ul și restaurarea nu ating site-ul. Singurul lucru de pe site pe care
   actualizarea îl schimbă singură e lista de kituri din secțiunea de descărcări, când apare o
   versiune nouă a aplicației.
+- **O singură dată, după 1 ianuarie 2027:** istoricul din GitHub a fost rescris (aceleași fișiere, alte
+  numere de salvare), deci serverul nu mai recunoaște versiunile noi drept continuarea lui și rămâne
+  pe cea veche. Se rulează o dată pe server; nu schimbă niciun fișier și nu repornește nimic:
+
+  ```bash
+  cd /root/Rust-Desktop && git fetch origin
+  T="$(git rev-parse HEAD^{tree})"
+  N="$(git log origin/master --format='%H %T' | awk -v t="$T" '$2==t{print $1; exit}')"
+  [ -n "$N" ] && git checkout -q --detach "$N" && echo "Gata: ${N:0:7}" || echo "Nu am găsit codul, nu am schimbat nimic"
+  ```
 - Actualizarea automată e obligatorie (`AUTO_UPDATE=FORCE` în `branding/brand.env`):
   utilizatorul nu o poate opri din setări, iar mesajul „versiune nouă” nu se poate închide (pe
   Mac se poate ascunde până la următoarea pornire a aplicației). Cu `AUTO_UPDATE=Y` e pornită
