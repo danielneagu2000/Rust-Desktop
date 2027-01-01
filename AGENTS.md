@@ -267,6 +267,9 @@ version the code comes from:
 Commits, pull requests and release notes carry only the owner's name: no tool name, no generated-by
 line, no co-author or session trailer, and no branch named after a tool.
 
+The rule covers what we write, not RustDesk's own files: a file or a comment that comes from RustDesk
+and names a tool (`GEMINI.md`, for example) stays as RustDesk has it.
+
 ## Localization (`src/lang/*.rs`)
 
 Each file is a `HashMap<key, translation>`. Layout:
