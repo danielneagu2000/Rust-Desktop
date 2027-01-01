@@ -746,8 +746,10 @@ Verificarea se poate porni și manual: Actions → **Sync RustDesk releases** �
 
 De știut:
 
-- **Numărul versiunii rămâne al tău**, nu sare după cel al RustDesk: după 1.5.1-7 urmează
-  1.5.1-8, 1.5.1-9, apoi 1.5.2-1. Din 1.5.1-8 aplicația are în ea noutățile din RustDesk 1.5.5.
+- **Numărul versiunii rămâne al tău**, nu sare după cel al RustDesk. O versiune cu funcții noi
+  primește numărul următor (1.5.1-7 → 1.5.2-1), iar una cu reparații mici crește doar cifra de la
+  coadă (1.5.2-1 → 1.5.2-2); după -9 se trece la numărul următor. Versiunea 1.5.2-1 are în ea
+  noutățile din RustDesk 1.5.5.
 - Dacă GitHub nu permite workflow-urilor să deschidă pull request-uri (setarea
   Settings → Actions → General → „Allow GitHub Actions to create and approve pull
   requests”), workflow-ul deschide în loc un **issue** cu link-ul spre pull request.

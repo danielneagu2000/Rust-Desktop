@@ -236,16 +236,22 @@ if that is not the commit being released.
 
 ## Version numbers
 
-The version number is the owner's own count and does **not** follow RustDesk's: releases go on one by
-one (1.5.1-7, 1.5.1-8, 1.5.1-9, then 1.5.2-1), whatever RustDesk version the code comes from. Since
-1.5.1-8 the code is RustDesk 1.5.5; the imported version is the last commit on `upstream-rustdesk`.
+The version number is the owner's own count and does **not** jump to RustDesk's, whatever RustDesk
+version the code comes from:
+
+* a release that brings new features or larger code changes (a RustDesk sync, for example) takes the
+  next version: 1.5.1-7 → 1.5.2-1;
+* a release with small fixes only raises the revision: 1.5.2-1 → 1.5.2-2. After -9 comes the next
+  version, 1.5.3-1.
+
+1.5.2-1 is built from RustDesk 1.5.5; the imported version is the last commit on `upstream-rustdesk`.
 
 * On a RustDesk sync keep our number everywhere RustDesk's changes it: `Cargo.toml`, `Cargo.lock`
   (`rustdesk`, `rustdesk-portable-packer`), `libs/portable/Cargo.toml`, `flutter/pubspec.yaml`,
   `VERSION` in `flutter-build.yml` and `playground.yml`, `appimage/*.yml`, `res/PKGBUILD`, `res/*.spec`.
   Only the build number after `+` in `pubspec.yaml` takes the higher value (Android needs it to grow).
-* The revision after `-` goes from 1 to 9: clients order versions as `<version> * 10 + <revision>`, and
-  `publish-update.yml` refuses anything else.
+* `release.yml` picks the revision (1 to 9) by itself; only the version is set in the files. Clients
+  order versions as `<version> * 10 + <revision>`, and `publish-update.yml` refuses anything else.
 * The app tells other computers the number without the revision. When RustDesk code checks a peer's
   version against one newer than ours (`get_version_number(&pi.version) >= …`, `versionCmp(…)`),
   change that check to the first RDN Remote version that has the feature.
