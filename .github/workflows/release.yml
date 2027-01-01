@@ -3,9 +3,17 @@ name: Publish new version
 # Actions → "Publish new version" → Run workflow. Picks the next tag (<version>-N),
 # builds every platform from the current master and, if everything built,
 # publishes the release for the download page, the clients and the servers.
+#
+# No version is released without a security review of exactly the code being released (AGENTS.md,
+# "Releases"). The run asks for the reviewed commit and stops before the tag if master has moved on.
 
 on:
   workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: "Codul verificat pentru securitate: numărul salvării de pe master (primele 7 caractere sau mai multe)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,7 +23,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  security-review:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: The reviewed commit must be the one being released
+        env:
+          REVIEWED: ${{ inputs.reviewed_commit }}
+        run: |
+          set -euo pipefail
+          REVIEWED="$(printf '%s' "$REVIEWED" | tr -d '[:space:]' | tr 'A-F' 'a-f')"
+          if [[ ! "$REVIEWED" =~ ^[0-9a-f]{7,40}$ || "$GITHUB_SHA" != "$REVIEWED"* ]]; then
+            echo "::error::Release blocked: the security review is not recorded for ${GITHUB_SHA:0:12}. Review every change since the last release tag (AGENTS.md, Releases), then start the workflow again with that commit."
+            exit 1
+          fi
+          echo "::notice::Security review recorded for ${GITHUB_SHA:0:12}"
+
   check-branding:
+    needs: security-review
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4

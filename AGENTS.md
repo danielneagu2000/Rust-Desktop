@@ -204,8 +204,8 @@ A refactor added to cover a corner case rarely converges. Each new counter, time
 
 The owner's standing rule: **no new version is released without a thorough security review of
 exactly the code being released.** A release is the "Publish new version" workflow
-(`.github/workflows/release.yml`); `.claude/hooks/release-gate.py` refuses to start it until the
-review is recorded for the current `origin/master` commit.
+(`.github/workflows/release.yml`); it asks for the reviewed commit and stops before creating the tag
+if that is not the commit being released.
 
 * Review every change since the last release tag (`git diff <last tag>..origin/master`), app and
   server alike, not only the latest commit. A commit pushed after the review needs its own review.
@@ -215,8 +215,13 @@ review is recorded for the current `origin/master` commit.
   expiry of licenses and passes; secrets in code, logs or workflows; and new dependencies.
 * Fix what the review finds before releasing, then tell the user in plain words what was checked,
   what was found and what was fixed.
-* Then record the review and start the release:
-  `git fetch origin master && git rev-parse origin/master > .claude/security-reviewed`.
+* Only then start the release, with the commit that was reviewed in `reviewed_commit`
+  (`git fetch origin master && git rev-parse origin/master`). Never fill it in without the review.
+
+## Commits
+
+Commits, pull requests and release notes carry only the owner's name: no tool name, no generated-by
+line, no co-author or session trailer, and no branch named after a tool.
 
 ## Localization (`src/lang/*.rs`)
 

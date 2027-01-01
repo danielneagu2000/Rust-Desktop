@@ -580,7 +580,15 @@ python3 branding/apply.py --check  # verifică
 
 ## Pasul 3 — Publică o versiune
 
-În GitHub: **Actions → Publish new version → Run workflow**. Atât. Workflow-ul:
+Regula: nicio versiune nu se publică fără o verificare de securitate a codului care pleacă.
+
+1. Verifică tot ce s-a schimbat de la ultima versiune (`AGENTS.md`, la „Releases”).
+2. Copiază numărul ultimei salvări de pe `master` (pe GitHub, pagina proiectului, lângă mesajul
+   ultimei salvări: 7 litere și cifre, de exemplu `36fa58d`).
+3. În GitHub: **Actions → Publish new version → Run workflow**, cu numărul acela în câmpul cerut.
+
+Dacă între timp a apărut o salvare nouă pe `master`, publicarea se oprește singură și verificarea se
+reia pentru codul nou. Workflow-ul:
 
 1. verifică întâi că branding-ul e aplicat (refuză să compileze un client nebranduit);
 2. alege singur eticheta următoare: `1.5.0-1`, apoi `1.5.0-2` … `1.5.0-9`;
@@ -731,7 +739,7 @@ Pe sisteme:
    `master`. Descrierea spune ce s-a schimbat, dacă se îmbină fără conflicte cu
    modificările RDN (branding, licențe, server) și dacă branding-ul se aplică în continuare.
 3. Tu (sau eu, la cerere) apeși **Merge**. Branding-ul se reaplică singur după merge.
-4. Rulezi **Publish new version**; clienții și serverul se actualizează ca de obicei.
+4. Rulezi **Publish new version**, cu numărul salvării verificate (vezi „Pasul 3”); clienții și serverul se actualizează ca de obicei.
 
 Verificarea se poate porni și manual: Actions → **Sync RustDesk releases** → Run workflow
 (opțional cu o versiune anume).
