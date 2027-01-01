@@ -64,7 +64,7 @@ jobs:
           LAST="$(git tag --list "$BASE-*" | sed -n "s/^${BASE//./\\.}-\([0-9]\+\)$/\1/p" | sort -n | tail -n 1)"
           N=$(( ${LAST:-0} + 1 ))
           if (( N > 9 )); then
-            echo "::error::$BASE-9 was the last revision clients can tell apart; update to a newer RustDesk version first."
+            echo "::error::$BASE-9 was the last revision clients can tell apart; go on with the next version number (AGENTS.md, Version numbers)."
             exit 1
           fi
           TAG="$BASE-$N"
